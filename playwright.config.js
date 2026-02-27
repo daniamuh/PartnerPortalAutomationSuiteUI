@@ -34,7 +34,18 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        browserName: 'chromium',
+        headless: false,
+        viewport: { width: 1920, height: 1080 },
+        launchOptions: {
+          args: [
+            '--window-size=1920,1080',
+            '--force-device-scale-factor=1',
+          ],
+        },
+        screen: { width: 1920, height: 1080 },
+      },
     },
 
     /*

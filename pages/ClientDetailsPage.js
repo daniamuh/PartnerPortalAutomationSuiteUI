@@ -26,6 +26,7 @@ class ClientDetailsPage {
     this.uploadButton = page.locator('#uploader-CurrentBalanceSheet');
     this.fileInput = page.locator('input[type="file"]');
     this.submitReferralBtn = page.getByRole('button', { name: 'Submit Referral' });
+    this.updateReferralButton = page.getByRole('button', { name: 'Update Referral' });
   }
 
   /**
@@ -39,6 +40,22 @@ class ClientDetailsPage {
       randomString += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     return randomString;
+  }
+
+  /**
+   * Generates a random person last name.
+   * @returns {string} A random last name.
+   */
+  _generateRandomLastName() {
+    const lastNames = [
+      'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis',
+      'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Wilson', 'Anderson', 'Thomas',
+      'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Thompson', 'White', 'Harris',
+      'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen',
+      'King', 'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores', 'Green',
+      'Adams', 'Nelson', 'Baker', 'Hall', 'Rivera', 'Campbell', 'Mitchell', 'Carter'
+    ];
+    return lastNames[Math.floor(Math.random() * lastNames.length)];
   }
 
   /**
@@ -119,6 +136,21 @@ class ClientDetailsPage {
     await this.page.getByRole('option', { name: randomPurpose }).click();
     await this.borrowAmountInput.fill(company.borrowAmount);
     await this.companyContinueButton.click();
+  }
+
+  /**
+   * Clears and fills the lastName field with a random person name.
+   * Waits for the field to be visible before filling.
+   */
+  async fillRandomLastName() {
+    // Wait for the lastName input to be visible (page appears after ~5 seconds)
+    await expect(this.lastNameInput).toBeVisible({ timeout: 10000 });
+    // Clear the existing value
+    await this.lastNameInput.clear();
+    // Generate and fill with a random last name
+    const randomLastName = this._generateRandomLastName();
+    await this.lastNameInput.fill(randomLastName);
+    return randomLastName; // Return the name in case it's needed for verification
   }
 
   /**
